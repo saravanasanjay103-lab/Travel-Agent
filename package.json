@@ -1,0 +1,20 @@
+{
+  "name": "travel-agent",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,gateway,analyser,booking,location,aggregator -c cyan,green,yellow,magenta,blue,white \"npm run dev -w apps/web\" \"npm run dev -w apps/api-gateway\" \"npm run dev -w services/ai-analyser\" \"npm run dev -w services/booking-service\" \"npm run dev -w services/location-service\" \"npm run dev -w services/data-aggregator\"",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "typecheck": "npm run typecheck --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "^5.8.2"
+  }
+}
